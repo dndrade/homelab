@@ -1,0 +1,83 @@
+/**
+ * Global CSS
+ * Infima is bundled by Docusaurus
+ * We override it using Pangolin design tokens
+ */
+
+/* ================================================= */
+/* Pangolin — Source of Truth (Design Tokens)        */
+/* ================================================= */
+
+:root {
+  /* Brand accents */
+  --pangolin-accent: oklch(0.6717 0.1946 41.93);          /* Primary orange */
+  --pangolin-accent-muted: oklch(0.476 0.114 61.907);    /* Beta / tags */
+
+  /* Semantic UI tokens */
+  --badge-beta-text: var(--pangolin-accent-muted);
+  --badge-beta-bg: oklch(0.476 0.114 61.907 / 0.15);
+
+  /* Layout tokens */
+  --layout-max-width: 1280px;
+  --layout-padding-x: 1.25rem;
+  --layout-padding-y: 3rem;
+
+  /* Code */
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: oklch(0 0 0 / 0.1);
+}
+
+/* ================================================= */
+/* Infima Mapping (Light + Dark unified branding)    */
+/* ================================================= */
+
+:root,
+[data-theme='dark'] {
+  /* Primary color scale (derived from Pangolin accent) */
+  --ifm-color-primary: var(--pangolin-accent);
+  --ifm-color-primary-dark: oklch(0.62 0.19 41.93);
+  --ifm-color-primary-darker: oklch(0.58 0.18 41.93);
+  --ifm-color-primary-darkest: oklch(0.52 0.16 41.93);
+  --ifm-color-primary-light: oklch(0.72 0.20 41.93);
+  --ifm-color-primary-lighter: oklch(0.78 0.21 41.93);
+  --ifm-color-primary-lightest: oklch(0.84 0.22 41.93);
+}
+
+/* Dark-mode-specific tweaks */
+[data-theme='dark'] {
+  --docusaurus-highlighted-code-line-bg: oklch(0 0 0 / 0.3);
+}
+
+/* ================================================= */
+/* Responsive Layout                                 */
+/* ================================================= */
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --layout-padding-x: 2rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  :root {
+    --layout-padding-x: 3rem;
+  }
+}
+
+/* ================================================= */
+/* Layout Helpers (used by Layout.tsx)               */
+/* ================================================= */
+
+.layout-container {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding-left: var(--layout-padding-x);
+  padding-right: var(--layout-padding-x);
+}
+
+.layout-section {
+  padding-top: var(--layout-padding-y);
+  padding-bottom: var(--layout-padding-y);
+}
