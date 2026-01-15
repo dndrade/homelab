@@ -18,6 +18,7 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
+devbox.lock
 
 # --- OS / editor junk ---
 .DS_Store

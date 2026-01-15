@@ -29,7 +29,7 @@ pnpm install
 #### 2. Run locally
 
 ```bash
-pnpm dev
+pnpm start
 ```
 
 #### 3. Build static site
