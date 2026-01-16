@@ -1,6 +1,6 @@
 <!-- Logo -->
 <div align="center">
-  <img src="static/img/logo.svg" width="150" alt="Docusaurus temp logo">
+  <img src="homelab-docs/static/img/logo.svg" width="150" alt="Homelab logo">
 
 <!-- Menu -->
 &ensp;[<kbd> <br> Overview <br> </kbd>](#overview)&ensp;
