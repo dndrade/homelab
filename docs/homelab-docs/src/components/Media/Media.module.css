@@ -1,0 +1,159 @@
+/* Media wrapper figure */
+.mediaWrapper {
+  margin: 2rem 0;
+  padding: 0;
+}
+
+/* Main media container with rounded corners and padding */
+.mediaContainer {
+  border-radius: 12px;
+  padding: 1rem;
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--ctp-surface1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme='dark'] .mediaContainer {
+  background-color: var(--ctp-surface0);
+  border-color: var(--ctp-surface2);
+}
+
+/* Media itself - smooth edges */
+.media {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: zoom-in;
+  transition: opacity 0.2s ease;
+}
+
+[data-theme='dark'] .media {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.media:hover {
+  opacity: 0.9;
+}
+
+/* Media caption */
+.caption {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--ctp-subtext0);
+  letter-spacing: 0.2px;
+}
+
+[data-theme='dark'] .caption {
+  color: var(--ctp-overlay1);
+}
+
+/* ================================================= */
+/* Lightbox Modal Styles                             */
+/* ================================================= */
+
+/* Lightbox overlay - full screen backdrop */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Lightbox content wrapper */
+.lightboxContent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  animation: zoomIn 0.3s ease-out;
+}
+
+/* Lightbox image */
+.lightboxImage {
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Close button */
+.closeButton {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mediaContainer {
+    padding: 0.75rem;
+  }
+
+  .caption {
+    font-size: 0.8125rem;
+  }
+
+  .closeButton {
+    top: -2rem;
+    font-size: 1.5rem;
+  }
+
+  .lightboxImage {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+}

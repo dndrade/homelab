@@ -1,0 +1,119 @@
+/**
+ * D2 Diagram Component Styles for Docusaurus 3
+ * 
+ * Responsive styling for D2 diagrams in Docusaurus
+ * Adapts to light/dark themes automatically
+ */
+
+.d2Container {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background-color: var(--ifm-color-surface-secondary);
+  overflow-x: auto;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.d2Diagram {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  transition: filter 0.3s ease;
+}
+
+/* Light mode (default) - no filter needed */
+:root {
+  color-scheme: light;
+}
+
+/* Dark mode - apply filter if needed */
+[data-theme='dark'] .d2Diagram {
+  /* Optional: slight brightness adjustment for dark mode */
+  filter: brightness(0.95);
+}
+
+/* Ensure good contrast in both modes */
+[data-theme='light'] .d2Container {
+  background-color: var(--ifm-color-surface-primary);
+  border-color: var(--ifm-color-emphasis-200);
+}
+
+[data-theme='dark'] .d2Container {
+  background-color: var(--ifm-color-surface-primary);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .d2Container {
+    padding: 0.75rem;
+    margin: 1rem 0;
+    border-radius: 6px;
+  }
+
+  .d2Diagram {
+    max-width: 100%;
+  }
+}
+
+/* Tablet size */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .d2Container {
+    padding: 1.25rem;
+  }
+}
+
+/* Desktop size */
+@media (min-width: 1025px) {
+  .d2Container {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+}
+
+/* Print styles */
+@media print {
+  .d2Container {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    margin: 1rem 0;
+    box-shadow: none;
+  }
+
+  .d2Diagram {
+    filter: none;
+    max-width: 100%;
+  }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .d2Container,
+  .d2Diagram {
+    transition: none;
+  }
+}
+
+/* Accessibility: high contrast mode */
+@media (prefers-contrast: more) {
+  .d2Container {
+    border-width: 2px;
+    border-color: var(--ifm-color-emphasis-1000);
+  }
+}
+
+/* Ensure SVG renders at full quality */
+.d2Diagram {
+  image-rendering: auto;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Focus styles for keyboard navigation */
+.d2Container:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

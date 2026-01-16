@@ -1,0 +1,186 @@
+...@../shared/design-tokens
+...@../shared/components
+
+grid-rows: 5
+style.fill: black
+
+classes: {
+  vps: {
+    style: {
+      fill: "black"
+      stroke: "${primary}"
+      border-radius: 4
+      stroke-dash: 3
+      stroke-width: 4
+      font-color: white
+    }
+  }
+
+  sys: {
+    label: ""
+    style: {
+      fill: transparent
+      stroke: transparent
+    }
+  }
+  node: {
+    grid-gap: 0
+    style: {
+      fill: "#ebf3e6"
+      border-radius: 8
+      stroke: "#aeb5bd"
+    }
+  }
+  clust: {
+    style: {
+      fill: "#A7CC9E"
+      stroke: "#aeb5bd"
+    }
+  }
+  deploy: {
+    grid-gap: 0
+    style: {
+      fill: "#ffe6d5"
+      stroke: "#aeb5bd"
+      # border-radius: 4
+    }
+  }
+  pangolinpod: {
+    label: ""
+    width: 180
+    icon: https://raw.githubusercontent.com/fosrl/pangolin/8e1fd4474f94fc8562a577f731ef70e953e39b29/public/logo/pangolin_orange.svg
+    style: {
+      fill: "#ECECEC"
+      stroke: "#aeb5bd"
+      # border-radius: 4
+    }
+  }
+  traefikpod: {
+    label: ""
+    width: 180
+    icon: https://raw.githubusercontent.com/traefik/traefik/refs/heads/master/docs/content/assets/img/traefik.logo-dark.png
+    style: {
+      fill: "#ECECEC"
+      stroke: "#aeb5bd"
+      # border-radius: 4
+    }
+  }
+  newtpod: {
+    label: ""
+    width: 180
+    icon: ../../../static/img/icons/newt.svg
+    style: {
+      fill: "#ECECEC"
+      stroke: "#aeb5bd"
+      # border-radius: 4
+    }
+  }
+  gerbilpod: {
+    label: ""
+    width: 180
+    icon: ../../../static/img/icons/gerbil.svg
+    style: {
+      fill: "#ECECEC"
+      stroke: "#aeb5bd"
+      # border-radius: 4
+    }
+  }
+  white square: {
+    label: ""
+    width: 120
+    style: {
+        fill: "${secondary}"
+        stroke: "${primary}"
+      stroke-width: 10
+    }
+  }
+  block: {
+    style: {
+      text-transform: uppercase
+      font-color: white
+      fill: "${neutral-100}"
+      stroke: "${neutral-300}"
+    }
+  }
+}
+
+classes
+
+VPS: {
+  grid-columns: 2
+  system: {
+    grid-columns: 1
+    Backend Node: {
+      grid-columns: 2
+      ClusterIP\nService 1
+      Deployment 1: {
+        grid-rows: 3
+        # FLASK POD 1
+        TRAEFIK POD 1
+        GERBIL POD 2
+        NEWT POD 3
+      }
+    }
+  }
+  system2: {
+    grid-columns: 1
+    Backend Node: {
+      grid-columns: 2
+      ClusterIP\nService 2
+      Deployment 2: {
+        grid-rows: 3
+        APP POD 1
+        APP POD 2
+        APP POD 3
+      }
+    }
+  }
+}
+
+# flow1.class: white square
+# flow2.class: white square
+# flow3.class: white square
+# flow4.class: white square
+
+
+any docker compatible runtime: {
+  width: 800
+  class: block
+  style: {
+    fill: "${secondary}"
+    stroke: "${primary}"
+    font-color: white
+    stroke-width: 8
+  }
+  icon: https://icons.terrastruct.com/dev%2Fdocker.svg
+}
+
+VPS.class: vps
+VPS.system.class: sys
+VPS.system.backend node.class: node
+VPS.system.backend node.clusterip\nservice 1.class: clust
+VPS.system.backend node.clusterip\nservice 1: {
+  label: ""
+  icon: https://raw.githubusercontent.com/fosrl/pangolin/8e1fd4474f94fc8562a577f731ef70e953e39b29/public/logo/pangolin_orange.svg
+  shape: rectangle
+}
+VPS.system.backend node.deployment 1.class: deploy
+VPS.system.backend node.deployment 1.label: "Pangolin Network"
+VPS.system.backend node.deployment 1.traefik pod 1.class: traefikpod
+VPS.system.backend node.deployment 1.gerbil pod 2.class: gerbilpod
+VPS.system.backend node.deployment 1.newt pod 3.class: newtpod
+
+
+VPS.system2.class: sys
+VPS.system2.backend node.class: node
+VPS.system2.backend node.clusterip\nservice 2.class: clust
+VPS.system2.backend node.clusterip\nservice 2: {
+  label: ""
+  icon: https://raw.githubusercontent.com/fosrl/pangolin/8e1fd4474f94fc8562a577f731ef70e953e39b29/public/logo/pangolin_orange.svg
+  shape: rectangle
+}
+VPS.system2.backend node.deployment 2.class: deploy
+VPS.system2.backend node.deployment 2.label: "Pangolin Network"
+VPS.system2.backend node.deployment 2.app pod 1.class: newtpod
+VPS.system2.backend node.deployment 2.app pod 2.class: traefikpod
+VPS.system2.backend node.deployment 2.app pod 3.class: gerbilpod

@@ -5,6 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
+    "prebuild": "./scripts/build-diagrams.sh",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -12,7 +13,19 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "d2:theme:light": "node scripts/generate-d2-theme.js --theme light",
+    "d2:theme:dark": "node scripts/generate-d2-theme.js --theme dark",
+    "d2:theme:catppuccin-mocha": "node scripts/generate-d2-theme.js --theme catppuccin-mocha",
+    "d2:theme:catppuccin-latte": "node scripts/generate-d2-theme.js --theme catppuccin-latte",
+    "d2:theme:nord": "node scripts/generate-d2-theme.js --theme nord",
+    "d2:theme:dracula": "node scripts/generate-d2-theme.js --theme dracula",
+    "d2:theme:all": "pnpm run d2:theme:light && pnpm run d2:theme:dark && pnpm run d2:theme:catppuccin-mocha && pnpm run d2:theme:catppuccin-latte && pnpm run d2:theme:nord && pnpm run d2:theme:dracula",
+    "d2:render": "bash scripts/render-d2.sh --theme 0",
+    "d2:render:dark": "bash scripts/render-d2.sh --theme 1",
+    "d2:generate": "pnpm run d2:theme:light && pnpm run d2:render",
+    "d2:watch": "nodemon -e d2 -x 'pnpm run d2:generate'",
+    "dev": "concurrently 'pnpm run d2:watch' 'pnpm start'"
   },
   "dependencies": {
     "@docusaurus/core": "3.9.2",
@@ -29,7 +42,9 @@
     "@docusaurus/module-type-aliases": "3.9.2",
     "@docusaurus/tsconfig": "3.9.2",
     "@docusaurus/types": "3.9.2",
-    "typescript": "~5.6.2"
+    "typescript": "~5.6.2",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2"
   },
   "browserslist": {
     "production": [

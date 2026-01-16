@@ -1,0 +1,116 @@
+{
+  "light": {
+    "label": "Light",
+    "d2Theme": 0,
+    "colors": {
+      "primary": "#6366F1",
+      "primary-light": "#E0E7FF",
+      "secondary": "#8B5CF6",
+      "success": "#10B981",
+      "danger": "#EF4444",
+      "warning": "#F59E0B",
+      "neutral-50": "#F9FAFB",
+      "neutral-100": "#F3F4F6",
+      "neutral-200": "#E5E7EB",
+      "neutral-300": "#D1D5DB",
+      "neutral-400": "#9CA3AF",
+      "neutral-600": "#4B5563",
+      "neutral-900": "#111827"
+    }
+  },
+  "dark": {
+    "label": "Dark",
+    "d2Theme": 1,
+    "colors": {
+      "primary": "#818CF8",
+      "primary-light": "#312E81",
+      "secondary": "#A78BFA",
+      "success": "#34D399",
+      "danger": "#F87171",
+      "warning": "#FBBF24",
+      "neutral-50": "#1F2937",
+      "neutral-100": "#111827",
+      "neutral-200": "#030712",
+      "neutral-300": "#1F2937",
+      "neutral-400": "#6B7280",
+      "neutral-600": "#D1D5DB",
+      "neutral-900": "#F9FAFB"
+    }
+  },
+  "catppuccin-mocha": {
+    "label": "Catppuccin Mocha",
+    "d2Theme": 0,
+    "colors": {
+      "primary": "#89b4fa",
+      "primary-light": "#313244",
+      "secondary": "#cba6f7",
+      "success": "#a6e3a1",
+      "danger": "#f38ba8",
+      "warning": "#f9e2af",
+      "neutral-50": "#1e1e2e",
+      "neutral-100": "#313244",
+      "neutral-200": "#45475a",
+      "neutral-300": "#585b70",
+      "neutral-400": "#6c7086",
+      "neutral-600": "#a6adc8",
+      "neutral-900": "#cdd6f4"
+    }
+  },
+  "catppuccin-latte": {
+    "label": "Catppuccin Latte",
+    "d2Theme": 0,
+    "colors": {
+      "primary": "#1e66f5",
+      "primary-light": "#f2f2f2",
+      "secondary": "#8839ef",
+      "success": "#40a02b",
+      "danger": "#d20f39",
+      "warning": "#df8e1d",
+      "neutral-50": "#eff1f5",
+      "neutral-100": "#e6e9f5",
+      "neutral-200": "#ccd0da",
+      "neutral-300": "#bcc0cc",
+      "neutral-400": "#acb0be",
+      "neutral-600": "#7c7f88",
+      "neutral-900": "#4c4f69"
+    }
+  },
+  "nord": {
+    "label": "Nord",
+    "d2Theme": 0,
+    "colors": {
+      "primary": "#88C0D0",
+      "primary-light": "#ECEFF4",
+      "secondary": "#81A1C1",
+      "success": "#A3BE8C",
+      "danger": "#BF616A",
+      "warning": "#EBCB8B",
+      "neutral-50": "#ECEFF4",
+      "neutral-100": "#D8DEE9",
+      "neutral-200": "#C3CDD6",
+      "neutral-300": "#B0B8BF",
+      "neutral-400": "#4C566A",
+      "neutral-600": "#2E3440",
+      "neutral-900": "#2E3440"
+    }
+  },
+  "dracula": {
+    "label": "Dracula",
+    "d2Theme": 0,
+    "colors": {
+      "primary": "#8BE9FD",
+      "primary-light": "#44475A",
+      "secondary": "#FF79C6",
+      "success": "#50FA7B",
+      "danger": "#FF5555",
+      "warning": "#F1FA8C",
+      "neutral-50": "#282A36",
+      "neutral-100": "#44475A",
+      "neutral-200": "#6272A4",
+      "neutral-300": "#6272A4",
+      "neutral-400": "#6272A4",
+      "neutral-600": "#F8F8F2",
+      "neutral-900": "#F8F8F2"
+    }
+  }
+}

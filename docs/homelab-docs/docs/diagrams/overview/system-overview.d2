@@ -1,0 +1,114 @@
+...@../shared/design-tokens
+...@../shared/components
+
+direction: right
+# layout-engine: elk
+grid-columns: 2
+vertical-gap: 20
+horizontal-gap: 200 
+style.fill: black
+
+
+vars: {
+  pangolin_icon: https://raw.githubusercontent.com/fosrl/pangolin/8e1fd4474f94fc8562a577f731ef70e953e39b29/public/logo/pangolin_orange.svg
+  traefik_icon: https://raw.githubusercontent.com/traefik/traefik/refs/heads/master/docs/content/assets/img/traefik.logo-dark.png
+  newt_icon: ../../../static/img/icons/newt.svg
+  gerbil_icon: ../../../static/img/icons/gerbil.svg
+  docker_icon: https://icons.terrastruct.com/dev%2Fdocker.svg
+  github_icon: https://icons.terrastruct.com/dev%2Fgithub.svg
+  programmer_icon: https://icons.terrastruct.com/essentials%2F005-programmer.svg
+  server_icon: https://icons.terrastruct.com/essentials%2F112-server.svg
+}
+
+classes: {
+  sys: {
+    label: "flow"
+    style: {
+      fill: black
+      stroke: transparent
+      font-color: white
+    }
+    height: 150
+    width: 150
+  }
+
+  pod: {
+    shape: circle
+    label: ""
+    width: 120
+    height: 120
+    style: {
+      fill: "${neutral-300}"
+      stroke: "${neutral-600}"
+      stroke-dash: 5
+      stroke-width: 2
+    }
+  }
+  lab: {
+    shape: rectangle
+    label: ""
+    width: 120
+    height: 120
+    style: {
+      fill: "${neutral-300}"
+      stroke: "${neutral-600}"
+      stroke-dash: 2
+      stroke-width: 2
+    }
+  }
+}
+
+classes
+
+system: {
+  label: ""
+  style: {
+    fill: transparent
+    stroke: transparent
+  }
+  lab1
+  pod1
+}
+
+system.lab1: {
+  class: lab
+  icon: ${programmer_icon}
+
+}
+
+system.pod1: {
+  class: pod
+  icon: ${github_icon}
+
+}
+
+system3: {
+  vps: {
+    style: {
+      fill: transparent
+      stroke: transparent
+      font-color: white
+    }
+  }
+  label: ""
+  height: 400
+  vertical-gap: 0 
+  grid-columns: 1
+  style: {
+    fill: transparent
+    stroke: "${neutral-300}"
+  }
+  pod2
+}
+system3.vps.label: "VPS"
+system3.pod2.class: lab
+system3.pod2: {
+  icon: ${server_icon}
+}
+
+system.lab1 -> system.pod1: {
+  style.stroke: "${primary}"
+}
+system.pod1 -> system3: {
+  style.stroke: "${primary}"
+}
