@@ -1,0 +1,58 @@
+version: "3"
+
+vars:
+  ENV: development
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  # -------------------------
+  # Environment
+  # -------------------------
+
+  dev:
+    desc: Run a task in development (TASK=plan|apply|destroy)
+    requires:
+      vars: [TASK]
+    dir: environments/development
+    cmds:
+      - task {{.TASK}}
+
+  dev:host:
+    desc: Run a task for one dev host (TASK=plan:host HOST=control-01)
+    requires:
+      vars: [TASK, HOST]
+    dir: environments/development
+    cmds:
+      - task {{.TASK}} HOST={{.HOST}}
+
+  dev:init:
+    desc: Init development
+    dir: environments/development
+    cmds:
+      - task init
+
+  prod:
+    desc: Run a task in production (TASK=plan|apply|destroy)
+    requires:
+      vars: [TASK]
+    dir: environments/production
+    cmds:
+      - task {{.TASK}}
+
+  prod:init:
+    desc: Init production
+    dir: environments/production
+    cmds:
+      - task init
+
+  prod:host:
+    desc: Run a task for one prod host (TASK=plan:host HOST=example)
+    requires:
+      vars: [TASK, HOST]
+    dir: environments/production
+    cmds:
+      - task {{.TASK}} HOST={{.HOST}}

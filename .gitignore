@@ -25,6 +25,15 @@ devbox.lock
 .env.test.local
 .env.production.local
 
+**/terraform.tfvars
+!**/terraform.tfvars.example
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate*
+**/tfplan
+**/*.log
+shared/scripts/test_results/
+
 # --- OS / editor junk ---
 .DS_Store
 Thumbs.db
@@ -32,6 +41,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+*.isos
 
 # --- TypeScript ---
 *.tsbuildinfo
@@ -40,3 +50,8 @@ Thumbs.db
 *.tar
 # Dependencies
 /node_modules
+
+
+# --- Virtualbox ---
+VirtualBox VMs/
+*.vdi

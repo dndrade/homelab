@@ -1,17 +1,24 @@
 {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "d2"
+      "d2",
+      "terraform",
+      "terragrunt",
+      "go-task",
+      "vault",
+      "jq"
     ],
     "shell": {
       "init_hook": [
-        "echo 'Welcome to devbox!' > /dev/null"
-      ],
-      "scripts": {
-        "test": [
-          "echo \"Error: no test specified\" && exit 1"
-        ]
-      }
+        "export TF_IN_AUTOMATION=1",
+        "alias dev='cd terraform'",
+        "alias tdev='cd terraform/environments/development'",
+        "alias preflight='task preflight'",
+        "alias init='task init'",
+        "alias plan='task plan'",
+        "alias apply='task apply'",
+        "alias destroy='task destroy'"
+      ]
     }
   }
   

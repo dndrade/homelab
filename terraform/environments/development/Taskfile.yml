@@ -1,0 +1,101 @@
+version: "3"
+
+vars:
+  ENV: development
+  HOST: ""
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  init:
+    desc: Initialize development (all hosts)
+    cmds:
+      - terragrunt run-all init
+
+  plan:
+    desc: Plan development (all hosts)
+    cmds:
+      - terragrunt run-all plan
+
+  apply:
+    desc: Apply development (all hosts)
+    cmds:
+      - terragrunt run-all apply
+
+  apply:auto:
+    desc: Apply development (auto-approve)
+    cmds:
+      - terragrunt run-all apply --terragrunt-non-interactive
+
+  destroy:
+    desc: Destroy ALL development infrastructure
+    prompt: |
+      ⚠️  This will DESTROY all development infrastructure.
+      Type "destroy development" to continue:
+    cmds:
+      - test "{{.ANSWER}}" = "destroy development"
+      - terragrunt run-all destroy
+
+  # -------------------------------
+  # Per-host operations (optional)
+  # -------------------------------
+
+  plan:host:
+    desc: Plan a single host (HOST=control-01)
+    requires:
+      vars: [HOST]
+    cmds:
+      - terragrunt plan --terragrunt-include-dir {{.HOST}}
+
+  apply:host:
+    desc: Apply a single host (HOST=control-01)
+    requires:
+      vars: [HOST]
+    cmds:
+      - terragrunt apply --terragrunt-include-dir {{.HOST}}
+
+  destroy:host:
+    desc: Destroy a single host (HOST=control-01)
+    requires:
+      vars: [HOST]
+    prompt: |
+      ⚠️  This will DESTROY {{.HOST}}.
+      Type "{{.HOST}}" to continue:
+    cmds:
+      - test "{{.ANSWER}}" = "{{.HOST}}"
+      - terragrunt destroy --terragrunt-include-dir {{.HOST}}
+
+
+  preflight:
+    desc: Preflight checks (Devbox + Vault)
+    cmds:
+      # --- Devbox guard ---
+      - |
+        if [ -z "$DEVBOX_PROJECT_ROOT" ]; then
+          echo "❌ Not inside devbox shell"
+          echo "Run: devbox shell"
+          exit 1
+        fi
+        echo "✔ Devbox shell active"
+
+      # --- Required binaries ---
+      - terraform version >/dev/null && echo "✔ terraform available"
+      - terragrunt --version >/dev/null && echo "✔ terragrunt available"
+      - task --version >/dev/null && echo "✔ task available"
+      - vault version >/dev/null && echo "✔ vault available"
+
+      # --- Vault reachability ---
+      - |
+        if ! vault status >/dev/null 2>&1; then
+          echo "❌ Vault not reachable or sealed"
+          exit 1
+        fi
+        echo "✔ Vault reachable"
+
+      # --- Required Vault paths ---
+      - vault kv get kv/terraform/staging/proxmox >/dev/null && echo "✔ Proxmox secrets present"
+      - vault kv get kv/ssh/bootstrap >/dev/null && echo "✔ SSH bootstrap secrets present"
+
