@@ -1,0 +1,83 @@
+version: '3'
+
+env:
+  TG_LOG_LEVEL: info
+
+vars:
+  HOST: '{{.HOST | default "control-01"}}'
+
+tasks:
+  init:
+    desc: Initialize unit (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run init
+
+  init-all:
+    desc: Initialize all units in development
+    cmds:
+      - for dir in */; do cd "$dir" && terragrunt run init && cd ..; done
+
+  plan:
+    desc: Plan deployment (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run plan
+
+  plan-all:
+    desc: Plan deployment with dependencies (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run --all plan
+
+  apply:
+    desc: Deploy unit (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run apply --backend-bootstrap
+
+  apply-all:
+    desc: Deploy unit with dependencies (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run --all apply --backend-bootstrap
+
+  destroy:
+    desc: Destroy unit (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run destroy
+
+  destroy-all:
+    desc: Destroy unit with dependencies (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run --all destroy
+
+  output:
+    desc: Show unit outputs (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt run output
+
+  validate:
+    desc: Validate unit configuration (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt hcl validate
+
+  validate-inputs:
+    desc: Validate unit inputs (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt hcl validate --inputs
+
+  list:
+    desc: List all units in development environment
+    cmds:
+      - terragrunt list
+
+  list-tree:
+    desc: List units with dependency tree (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt list --dag --tree
+
+  find:
+    desc: Find units with dependencies (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt find --dag --json --dependencies
+
+  graph:
+    desc: Show dependency graph (HOST=unit-name, default control-01)
+    cmds:
+      - cd {{.HOST}} && terragrunt dag graph

@@ -1,58 +1,203 @@
-version: "3"
+version: '3'
+
+env:
+  TG_LOG_LEVEL: info
 
 vars:
-  ENV: development
+  ENV: '{{.ENV | default "dev"}}'
+  HOST: '{{.HOST | default "control-01"}}'
 
 tasks:
-  default:
-    desc: Show available tasks
+  init:
+    desc: Initialize unit (ENV=environment HOST=unit-name)
     cmds:
-      - task --list
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run init
 
-  # -------------------------
-  # Environment
-  # -------------------------
-
-  dev:
-    desc: Run a task in development (TASK=plan|apply|destroy)
-    requires:
-      vars: [TASK]
-    dir: environments/development
+  init-env:
+    desc: Initialize all units in environment (ENV=environment)
     cmds:
-      - task {{.TASK}}
+      - cd environments/{{.ENV}} && for dir in */; do [ -f "$dir/terragrunt.hcl" ] && cd "$dir" && terragrunt run init && cd ..; done || true
 
-  dev:host:
-    desc: Run a task for one dev host (TASK=plan:host HOST=control-01)
-    requires:
-      vars: [TASK, HOST]
-    dir: environments/development
-    cmds:
-      - task {{.TASK}} HOST={{.HOST}}
 
-  dev:init:
-    desc: Init development
-    dir: environments/development
+  init-shared:
+    desc: Initialize shared resources only
     cmds:
-      - task init
+      - cd _shared/ssh-bootstrap && terragrunt run init
+      - cd _shared/cloudinit-control && terragrunt run init
 
-  prod:
-    desc: Run a task in production (TASK=plan|apply|destroy)
-    requires:
-      vars: [TASK]
-    dir: environments/production
+  init-all:
+    desc: Initialize shared resources and all environments
     cmds:
-      - task {{.TASK}}
+      - task: init-shared
+      - cd environments && for env in */; do cd "$env" && for dir in */; do [ -f "$dir/terragrunt.hcl" ] && cd "$dir" && terragrunt run init && cd ../..; done; cd ..; done || true
 
-  prod:init:
-    desc: Init production
-    dir: environments/production
-    cmds:
-      - task init
 
-  prod:host:
-    desc: Run a task for one prod host (TASK=plan:host HOST=example)
-    requires:
-      vars: [TASK, HOST]
-    dir: environments/production
+  plan:
+    desc: Plan deployment (ENV=environment HOST=unit-name)
     cmds:
-      - task {{.TASK}} HOST={{.HOST}}
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run plan
+
+  plan-all:
+    desc: Plan deployment with dependencies (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run --all plan
+
+  apply:
+    desc: Deploy unit (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run apply --backend-bootstrap
+
+  apply-all:
+    desc: Deploy unit with dependencies (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run --all apply --backend-bootstrap
+
+  apply-shared:
+    desc: Deploy shared resources
+    cmds:
+      - cd _shared/ssh-bootstrap && terragrunt run apply --backend-bootstrap
+      - cd _shared/cloudinit-control && terragrunt run apply --backend-bootstrap
+
+  destroy:
+    desc: Destroy unit (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run destroy
+
+  destroy-all:
+    desc: Destroy unit with dependencies (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run --all destroy
+
+  destroy-shared:
+    desc: Destroy shared resources
+    cmds:
+      - cd _shared/cloudinit-control && terragrunt run destroy
+      - cd _shared/ssh-bootstrap && terragrunt run destroy
+
+  output:
+    desc: Show unit outputs (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt run output
+
+  clean:
+    desc: Clean all Terraform/Terragrunt cache files
+    cmds:
+      - find . -type d -name ".terraform" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type d -name ".terragrunt-cache" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type f -name ".terraform.lock.hcl" -delete 2>/dev/null || true
+      - rm -rf .terraform-state/
+      - echo "Cleaned all cache files"
+
+  validate:
+    desc: Validate unit configuration (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt hcl validate
+
+  validate-inputs:
+    desc: Validate unit inputs (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt hcl validate --inputs
+
+  validate-all:
+    desc: Validate all configurations
+    cmds:
+      - cd _shared/ssh-bootstrap && terragrunt hcl validate
+      - cd _shared/cloudinit-control && terragrunt hcl validate
+      - cd environments && for env in */; do cd "$env" && for dir in */; do [ -f "$dir/terragrunt.hcl" ] && cd "$dir" && terragrunt hcl validate && cd ../..; done; cd ..; done || true
+
+  fmt:
+    desc: Format all Terraform and Terragrunt files
+    cmds:
+      - terragrunt hcl fmt
+
+  preflight:
+    desc: Preflight checks (Devbox + Vault + Binaries)
+    cmds:
+      - |
+        # --- Devbox guard ---
+        if [ -z "$DEVBOX_PROJECT_ROOT" ]; then
+          echo "❌ Not inside devbox shell"
+          echo "Run: devbox shell"
+          exit 1
+        fi
+        echo "✔ Devbox shell active"
+      - |
+        # --- Required binaries ---
+        terraform version >/dev/null && echo "✔ terraform available" || (echo "❌ terraform not found" && exit 1)
+        terragrunt --version >/dev/null && echo "✔ terragrunt available" || (echo "❌ terragrunt not found" && exit 1)
+        task --version >/dev/null && echo "✔ task available" || (echo "❌ task not found" && exit 1)
+        vault version >/dev/null && echo "✔ vault available" || (echo "❌ vault not found" && exit 1)
+      - |
+        # --- Vault reachability ---
+        if ! vault status >/dev/null 2>&1; then
+          echo "❌ Vault not reachable or sealed"
+          exit 1
+        fi
+        echo "✔ Vault reachable"
+      - |
+        # --- Required Vault paths ---
+        vault kv get "kv/infra/proxmox/{{.ENV}}" >/dev/null && echo "✔ Proxmox credentials present" || (echo "❌ Proxmox credentials not found" && exit 1)
+        vault kv get kv/ssh/bootstrap >/dev/null && echo "✔ SSH bootstrap secrets present" || (echo "❌ SSH bootstrap secrets not found" && exit 1)
+        echo ""
+        echo "✅ All preflight checks passed!"
+
+  vault-check:
+    desc: Verify Vault connectivity and secrets
+    cmds:
+      - |
+        echo "Checking Vault connection..."
+        vault status || (echo "Error: Cannot connect to Vault" && exit 1)
+        echo "Checking Proxmox credentials..."
+        vault kv get "kv/infra/proxmox/{{.ENV}}" || (echo "Error: Proxmox credentials not found" && exit 1)
+        echo "Checking SSH bootstrap config..."
+        vault kv get kv/ssh/bootstrap || (echo "Error: SSH bootstrap config not found" && exit 1)
+        echo "All Vault checks passed!"
+
+  vault-setup:
+    desc: Interactive setup for Vault secrets
+    cmds:
+      - |
+        echo "=== Vault Setup Wizard ==="
+        echo ""
+        read -p "Proxmox endpoint (e.g., https://proxmox.local:8006): " endpoint
+        read -p "Proxmox API token (user@realm!tokenid=secret): " api_token
+        read -p "Allow insecure SSL? (true/false): " tls_insecure
+
+        vault kv put "kv/infra/proxmox/{{.ENV}}" \
+          endpoint="$endpoint" \
+          api_token="$api_token" \
+          tls_insecure="$tls_insecure"
+
+        echo ""
+        echo "Proxmox credentials stored successfully!"
+        echo ""
+        read -p "SSH username for VMs (e.g., ubuntu): " ssh_user
+        echo "Paste SSH public keys (one per line, Ctrl+D when done):"
+        ssh_keys=$(cat)
+        
+        vault kv put kv/ssh/bootstrap \
+          username="$ssh_user" \
+          public_keys="$ssh_keys"
+        
+        echo ""
+        echo "SSH bootstrap config stored successfully!"
+
+  list:
+    desc: List all Terragrunt units in environment (ENV=environment)
+    cmds:
+      - cd environments/{{.ENV}} && terragrunt list
+
+  list-tree:
+    desc: List units with dependency tree (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt list --dag --tree
+
+  find:
+    desc: Find units with dependencies (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt find --dag --json --dependencies
+
+  graph:
+    desc: Generate dependency graph (ENV=environment HOST=unit-name)
+    cmds:
+      - cd environments/{{.ENV}}/{{.HOST}} && terragrunt dag graph

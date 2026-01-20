@@ -1,16 +1,10 @@
+include "root" {
+  path = find_in_parent_folders()
+}
+
 terraform {
-  source = "tfr:///hashicorp/terraform//modules/empty?version=1.0.0"
+  source = "${get_repo_root()}/terraform/_shared/ssh-bootstrap/module"
 }
 
-data "vault_kv_secret_v2" "ssh_bootstrap" {
-  mount = "kv"
-  name  = "ssh/bootstrap"
-}
-
-output "username" {
-  value = data.vault_kv_secret_v2.ssh_bootstrap.data["username"]
-}
-
-output "public_keys" {
-  value = data.vault_kv_secret_v2.ssh_bootstrap.data["public_keys"]
-}
+# No inputs needed - just reads from Vault
+inputs = {}

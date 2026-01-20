@@ -1,0 +1,9 @@
+version: '3'
+
+# Root-level Taskfile for homelab
+
+includes:
+  terraform:
+    taskfile: ./terraform/Taskfile.yml
+    dir: ./terraform
+    optional: false

@@ -1,4 +1,3 @@
-
 # ==============================
 #   Proxmox Provider Variables
 # ==============================
@@ -35,18 +34,23 @@ variable "vm_spec" {
     }))
 
     cloudinit = object({
-      enabled = bool
+      enabled           = bool
+      user_data_file_id = optional(string)
 
-      network = object({
+      network = optional(object({
         ipconfig0    = optional(string)
         nameserver   = optional(string)
         searchdomain = optional(string)
+      }), {
+        ipconfig0    = "dhcp"
+        nameserver   = null
+        searchdomain = null
       })
 
-      ssh = object({
+      ssh = optional(object({
         username    = string
         public_keys = list(string)
-      })
+      }))
     })
   })
 
@@ -70,9 +74,17 @@ variable "vm_spec" {
       var.vm_spec.source.type != "image"
       || (
         var.vm_spec.source.image_file != null
-        && contains(keys(var.vm_spec.disks), 0)
+        && contains(keys(var.vm_spec.disks), "0")
       )
     )
-    error_message = "When source.type is 'image', source.image_file must be set and disks[0] must exist as the boot disk."
+    error_message = "When source.type is 'image', source.image_file must be set and disks['0'] must exist as the boot disk."
+  }
+
+  validation {
+    condition = (
+      !var.vm_spec.cloudinit.enabled
+      || var.vm_spec.cloudinit.user_data_file_id != null
+    )
+    error_message = "When cloudinit.enabled is true, user_data_file_id must be provided."
   }
 }

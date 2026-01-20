@@ -40,10 +40,10 @@ resource "proxmox_virtual_environment_vm" "this" {
   dynamic "disk" {
     for_each = var.vm_spec.source.type == "image" ? [1] : []
     content {
-      datastore_id = var.vm_spec.disks[0].storage
+      datastore_id = var.vm_spec.disks["0"].storage
       file_id      = var.vm_spec.source.image_file
       interface    = "scsi0"
-      size         = "${var.vm_spec.disks[0].size_gb}G"
+      size         = var.vm_spec.disks["0"].size_gb
     }
   }
 
@@ -54,12 +54,12 @@ resource "proxmox_virtual_environment_vm" "this" {
     for_each = {
       for k, v in var.vm_spec.disks :
       k => v
-      if !(var.vm_spec.source.type == "image" && k == 0)
+      if !(var.vm_spec.source.type == "image" && k == "0")
     }
     content {
       datastore_id = disk.value.storage
-      size         = "${disk.value.size_gb}G"
-      interface    = "scsi${tonumber(disk.key)}"
+      size         = disk.value.size_gb
+      interface    = "scsi${disk.key}"
     }
   }
 
@@ -79,7 +79,7 @@ resource "proxmox_virtual_environment_vm" "this" {
 
       dns {
         servers = (
-          var.vm_spec.cloudinit.network.nameserver != null
+          try(var.vm_spec.cloudinit.network.nameserver, null) != null
           ? [var.vm_spec.cloudinit.network.nameserver]
           : []
         )

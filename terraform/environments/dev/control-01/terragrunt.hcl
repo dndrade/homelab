@@ -1,25 +1,23 @@
-include {
+include "root" {
   path = find_in_parent_folders()
 }
 
+include "env" {
+  path   = find_in_parent_folders("env.hcl")
+  expose = true
+}
+
 terraform {
-  source = "../../../modules/proxmox_vm"
-}
-
-locals {
-  # SSH bootstrap identity (from root terragrunt via Vault)
-  ssh = {
-    username    = dependency.ssh_bootstrap.outputs.username
-    public_keys = dependency.ssh_bootstrap.outputs.public_keys
-  }
-}
-
-dependency "ssh_bootstrap" {
-  config_path = "../../../_shared/ssh-bootstrap"
+  source = "${get_repo_root()}/terraform/modules/proxmox_vm"
 }
 
 dependency "cloudinit" {
   config_path = "../../../_shared/cloudinit-control"
+  
+  mock_outputs = {
+    user_data_file_id = "local:snippets/mock-cloud-init.yaml"
+  }
+  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
 }
 
 inputs = {
@@ -47,21 +45,20 @@ inputs = {
     }
 
     disks = {
-      0 = {
+      "0" = {
         storage = "local-zfs"
         size_gb = 50
       }
     }
 
     cloudinit = {
-      enabled = true
-
+      enabled           = true
       user_data_file_id = dependency.cloudinit.outputs.user_data_file_id
-
+      
       network = {
-        ipconfig0    = "ip=dhcp"
-        nameserver   = "1.1.1.1"
-        searchdomain = "veilgate.local"
+        ipconfig0    = "dhcp"
+        nameserver   = null
+        searchdomain = null
       }
     }
   }

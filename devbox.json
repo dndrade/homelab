@@ -1,24 +1,68 @@
 {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
-    "packages": [
-      "d2",
-      "terraform",
-      "terragrunt",
-      "go-task",
-      "vault",
-      "jq"
-    ],
-    "shell": {
-      "init_hook": [
-        "export TF_IN_AUTOMATION=1",
-        "alias dev='cd terraform'",
-        "alias tdev='cd terraform/environments/development'",
-        "alias preflight='task preflight'",
-        "alias init='task init'",
-        "alias plan='task plan'",
-        "alias apply='task apply'",
-        "alias destroy='task destroy'"
-      ]
-    }
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+  "packages": [
+    "d2",
+    "terraform",
+    "terragrunt",
+    "go-task",
+    "vault",
+    "jq"
+  ],
+  "shell": {
+    "init_hook": [
+      "export TF_IN_AUTOMATION=1",
+      "export TG_LOG_LEVEL=info",
+
+      "# Navigation aliases",
+      "alias dev='cd terraform'",
+      "alias tdev='cd terraform/environments/development'",
+
+      "# Preflight checks",
+      "alias preflight='task terraform:preflight'",
+
+      "# Vault management",
+      "alias vault-check='task terraform:vault-check'",
+      "alias vault-setup='task terraform:vault-setup'",
+
+      "# Shared resources",
+      "alias init-shared='task terraform:init-shared'",
+      "alias apply-shared='task terraform:apply-shared'",
+      "alias destroy-shared='task terraform:destroy-shared'",
+
+      "# Environment operations (default: development/control-01)",
+      "alias init='task terraform:init'",
+      "alias plan='task terraform:plan'",
+      "alias apply='task terraform:apply'",
+      "alias destroy='task terraform:destroy'",
+      "alias output='task terraform:output'",
+
+      "# All operations (with dependencies)",
+      "alias plan-all='task terraform:plan-all'",
+      "alias apply-all='task terraform:apply-all'",
+      "alias destroy-all='task terraform:destroy-all'",
+
+      "# Validation and formatting",
+      "alias validate='task terraform:validate'",
+      "alias validate-inputs='task terraform:validate-inputs'",
+      "alias validate-all='task terraform:validate-all'",
+      "alias fmt='task terraform:fmt'",
+
+      "# Discovery and visualization",
+      "alias list='task terraform:list'",
+      "alias list-tree='task terraform:list-tree'",
+      "alias find='task terraform:find'",
+      "alias graph='task terraform:graph'",
+
+      "# Maintenance",
+      "alias clean='task terraform:clean'",
+
+      "echo 'Terragrunt environment loaded'",
+      "echo 'Usage examples:'",
+      "echo '  preflight                                # Run all preflight checks'",
+      "echo '  apply                                    # Deploy development/control-01'",
+      "echo '  task terraform:apply HOST=worker-01      # Deploy development/worker-01'",
+      "echo '  task terraform:plan HOST=db-01 ENV=prod  # Plan production/db-01'",
+      "echo '  vault-check                              # Verify Vault connectivity'"
+    ]
   }
-  
+}
